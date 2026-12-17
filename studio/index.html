@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3f6f3">
+<title>FRITZ - ארגונומיה בעמדת המחשב</title>
+<link rel="icon" href="fritz.png"><link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<svg height="0" width="0" class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 8h4V4m12 4h-4V4M4 16h4v4m12-4h-4v4"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="subs" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 11h3m4 0h5M6 15h7m3 0h2"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="hiddenEye" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5q7-3 13 7l-3.2 4m-3.4 2C11 20 6 18 2 12q1.5-2.6 3.6-4M10 10a3 3 0 0 0 4 4"/></symbol>
+<symbol id="chair" viewBox="0 0 24 24"><path d="M9 14 7 5a2 2 0 0 0-4 .9l2 9a2 2 0 0 0 2 1h11a2 2 0 1 0 0-4H9m-3 0-2-2m8 6v5m-5 0h10M9 8h5v4"/></symbol>
+<symbol id="desk" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v5m-5 0h10M4 12h16"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+</defs></svg>
+<main id="stage" aria-label="ארגונומיה בעמדת המחשב">
+  <div id="field" role="group" aria-label="הדגמה תלת ממדית"><video id="v0" playsinline preload="auto" disablepictureinpicture></video><video id="v1" playsinline preload="auto" disablepictureinpicture></video></div>
+  <section id="home" aria-labelledby="title">
+    <div class="heroPhoto"></div>
+    <div class="coverCopy">
+      <img src="fritz.png" class="homeBrand" alt="Fritz">
+      <div class="coverIntro"><div class="dash"></div>
+        <h1 id="title">ארגונומיה<br><span>בעמדת המחשב</span></h1>
+        <p>סביבת עבודה נוחה, בריאה ובטוחה</p>
+        <button id="start" class="primary"><span>להתחלת הלומדה</span><svg><use href="#left"/></svg></button>
+        <div id="homeNotice" role="status"></div>
+      </div>
+    </div>
+  </section>
+  <header id="topbar" hidden>
+    <img id="brand" alt="Fritz" src="fritz.png">
+    <div id="route"><ol id="chapters" aria-label="התקדמות בלומדה"><li>ישיבה בסביבת העבודה</li><li>סידור סביבת העבודה</li><li>הרגלים לאורך היום</li></ol>
+    <span id="progress"></span></div>
+    <div id="tools">
+      <button id="pauseBtn" aria-label="השהיה"><svg><use href="#pause"/></svg></button>
+      <button id="replay" aria-label="צפייה חוזרת"><svg><use href="#again"/></svg></button>
+      <button id="soundBtn" aria-pressed="false" aria-label="השתקה"><svg><use href="#volume"/></svg></button>
+      <button id="cc" aria-label="כתוביות מלאות" aria-pressed="false"><svg><use href="#subs"/></svg></button>
+      <button id="viewBtn" aria-label="הצגת ההדגמה בלי טקסט" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+      <button id="fs" aria-label="מסך מלא"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div id="rail" hidden>
+    <section id="card" aria-labelledby="heading">
+      <div id="lesson"><div id="kicker"><svg><use href="#chair"/></svg><span id="label"></span></div>
+        <h1 id="heading" tabindex="-1"></h1>
+        <div id="bodyText" aria-live="polite"></div>
+        <ol id="topics" hidden><li>ישיבה בסביבת העבודה</li><li>סידור סביבת העבודה</li><li>הרגלים לאורך היום</li></ol>
+        <div id="options" role="group" aria-label="בחירת תשובה" hidden></div>
+        <div id="feedback" role="status" hidden></div>
+        <form id="completion" hidden>
+          <label for="signature">שם מלא</label>
+          <input id="signature" type="text" maxlength="100" autocomplete="name" required aria-describedby="validation" placeholder="שם פרטי ושם משפחה">
+          <div id="validation" role="alert"></div>
+          <button id="approve" class="primary" disabled>אישור</button>
+        </form>
+        <button id="credits" hidden>מקורות וזכויות</button>
+      </div>
+      <nav id="nav" aria-label="ניווט">
+        <button id="back"><svg><use href="#right"/></svg>הקודם</button>
+        <button class="primary" id="next" disabled>הבא<svg><use href="#left"/></svg></button>
+      </nav>
+      <div id="status" role="status"></div>
+      <button id="retry" hidden>המשך</button>
+    </section>
+  </div>
+  <dialog id="credit-sheet"><pre id="credits-text" dir="auto"></pre><button id="close-credits" class="primary">סגירה</button></dialog>
+</main>
+<script src="motion.js"></script><script src="credits.js"></script><script src="lesson-data.js"></script><script src="timeline.js"></script><script src="player.js"></script>
+</body></html>
