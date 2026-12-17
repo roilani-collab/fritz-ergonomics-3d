@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#11292f">
+<title>FRITZ - ארגונומיה בעמדת המחשב</title>
+<link rel="icon" href="fritz.png">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main id="stage" class="intro" aria-label="ארגונומיה בעמדת המחשב">
+  <div id="scene">
+    <video id="sound" playsinline preload="auto" aria-label="הדגמה תלת ממדית עם קריינות בעברית"></video>
+  </div>
+  <header>
+    <img id="brand" alt="Fritz" src="fritz.png">
+    <ol id="chapter" aria-label="התקדמות בפרקי הלומדה">
+      <li>ישיבה בסביבת העבודה</li>
+      <li>סידור סביבת העבודה</li>
+      <li>הרגלים לאורך היום</li>
+    </ol>
+    <span id="progress"></span>
+  </header>
+  <section id="copy" aria-labelledby="heading">
+    <div id="category">לומדה 02</div>
+    <h1 tabindex="-1" id="heading"></h1>
+    <div id="narration" aria-live="polite"></div>
+    <aside id="topics" hidden><strong></strong><ol><li></li><li></li><li></li></ol></aside>
+    <button id="start" class="action" hidden>לחץ כאן בשביל להתחיל <span class="arrow left"></span></button>
+    <div id="options" aria-label="אפשרויות תשובה" role="group"></div>
+    <div id="feedback" role="status" hidden></div>
+    <form id="completion" hidden>
+      <label for="signature"></label>
+      <div class="sign"><input id="signature" dir="rtl" autocomplete="name" maxlength="100" aria-describedby="validation" placeholder="שם מלא" required><button class="action" id="approve" disabled>אישור</button></div>
+      <span id="validation" role="status"></span>
+    </form>
+  </section>
+  <footer>
+  <nav id="nav" aria-label="ניווט בלומדה" hidden>
+    <button id="next" aria-label="המסך הבא" disabled><span class="arrow left"></span>הבא</button>
+    <button id="back" aria-label="המסך הקודם">הקודם<span class="arrow right"></span></button>
+    <button id="replay" aria-label="השמעה מחדש" title="השמעה מחדש"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8.3 8.3 0 1 1 2 7"/></svg></button>
+  </nav>
+  <div id="timeline"><div></div></div>
+  <span id="duration" dir="rtl"></span>
+  <button id="credits" hidden>מקורות וקרדיטים</button>
+  </footer>
+  <dialog id="credit-sheet"><h2>מקורות וקרדיטים</h2><p id="credits-text"></p><button class="action" id="close-credits">חזרה</button></dialog>
+  <button id="listen" class="action" hidden>לחצו להשמעת הקריינות</button>
+  <div id="loading" role="status">מכינים את עמדת העבודה</div>
+
+</main>
+<script src="lesson-data.js"></script>
+<script src="credits.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
