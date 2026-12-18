@@ -82,16 +82,22 @@ function frame(){
   const area=$('field'),h=area.clientHeight,w=area.clientWidth;
   if(!h||!w)return;
   const [x0,y0,x1,y1]=scenes[track].box||[.03,.065,.60,.935],a=1536/792;
-  const maxX=(w-$('rail').clientWidth)/w-.036;
-  const target=Math.min(w*1.065,Math.max(h*a,Math.min(w*1.013,h*a*1.068)));
-  const vw=Math.min(target,(maxX-.012)*w/Math.max(.02,x1-x0),h*a*.993/Math.max(.01,1-2*Math.min(y0,1-y1)));
+  // Extend the scene behind the glass. Content bounds must clear the controls.
+  const bar=$('topbar').offsetHeight, margin=Math.max(3,h*.008);
+  const maxX=$('rail').offsetLeft/w-.012;
+  const target=Math.min(w*1.075,Math.max(h*a,Math.min(w*1.013,h*a*1.068)));
+  const vw=Math.min(target,(maxX-.012)*w/Math.max(.02,x1-x0),(h-bar-2*margin)*a/Math.max(.01,y1-y0));
+  const vh=vw/a,top=Math.max(bar+margin-y0*vh,Math.min(h-margin-y1*vh,(h-vh)*.5));
+  area.style.setProperty('--vt',top+'px');
   const vl=Math.min(maxX*w-x1*vw,Math.max(.011*w-x0*vw,Math.min(0,.315*w-.318*vw)));
   area.style.setProperty('--image','url("'+(window.posters?.[track]||'media/'+track+'.jpg')+'")');
   area.style.setProperty('--vw',vw+'px');area.style.setProperty('--vh',vw/a+'px');area.style.setProperty('--vl',vl+'px');
 }
 function resize(){
-  const portrait=innerHeight>innerWidth;
-  classes.toggle('sideways',portrait);width=portrait?innerHeight:innerWidth;height=portrait?innerWidth:innerHeight;
+  // Mobile browsers can include transformed overflow in innerWidth on first load.
+  const {clientWidth:w,clientHeight:h}=document.documentElement;
+  const portrait=h>w;
+  classes.toggle('sideways',portrait);width=portrait?h:w;height=portrait?w:h;
   classes.toggle('short',height<525||width/height>2.13);classes.toggle('tiny',width<665);
   stage.style.setProperty('--u',width/100+'px');stage.style.setProperty('--v',height/100+'px');
   frame();fit();
